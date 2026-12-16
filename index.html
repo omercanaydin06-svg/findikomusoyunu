@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172b35">
+<title>Bizim 2026 Oyunumuz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--ink:#172b35;--cream:#fff2cf;--gold:#ffc95c;--pink:#f5a6b8;--green:#78b88b}
+*{box-sizing:border-box} body{margin:0;background:#101f2a;color:var(--cream);font-family:'VT323',monospace;min-height:100vh}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 32px}
+header{text-align:center;padding:18px 8px 12px}
+h1{font:clamp(16px,4vw,25px)/1.7 'Press Start 2P',monospace;color:#ffe4a0;text-shadow:3px 3px #8e563d;margin:8px 0 12px}
+.sub{font-size:25px;color:#d9e8d1}
+.hud{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:23px;margin:10px 0}
+.pixel-btn{border:3px solid #f9d98b;background:#744a43;color:#fff4d5;padding:9px 12px;box-shadow:inset -3px -3px #492e35, inset 3px 3px #a96d59;border-radius:3px}
+.scene{position:relative;overflow:hidden;border:5px solid #f9d98b;box-shadow:0 0 0 4px #704a42,0 12px 30px #0008;background:#8bd1d0;min-height:340px;image-rendering:pixelated}
+.sky{height:115px;background:linear-gradient(#8bd1d0 0 70%,#b5e3c2 70%);position:relative}
+.sun{position:absolute;right:12%;top:20px;width:42px;height:42px;background:#ffe69a;box-shadow:0 0 0 8px #ffe69a33}
+.cloud{position:absolute;left:13%;top:30px;width:65px;height:15px;background:#eff8dd;box-shadow:14px -12px #eff8dd,28px 0 #eff8dd}
+.hills{height:65px;background:#6caa78;clip-path:polygon(0 60%,18% 0,38% 65%,60% 10%,82% 65%,100% 20%,100% 100%,0 100%);margin-top:-2px}
+.ground{position:absolute;inset:165px 0 0;background:#4f9866}
+.path{position:absolute;left:0;right:0;bottom:0;height:145px;background:#c99b65;clip-path:polygon(0 28%,100% 28%,100% 100%,0 100%);border-top:5px solid #e8c38b}
+.path:after{content:"";position:absolute;left:0;right:0;top:17px;border-top:4px dashed #f2d5a0}
+.chest-row{position:absolute;left:0;right:0;bottom:35px;display:flex;justify-content:space-around;gap:8px;padding:0 12px}
+.chest{width:42px;height:37px;position:relative;background:#a85c35;border:4px solid #633b32;box-shadow:inset 0 5px #d58a48;cursor:pointer}
+.chest:before{content:"";position:absolute;left:-4px;right:-4px;top:8px;height:7px;background:#75402e;border-top:3px solid #e6ad58}
+.chest:after{content:"";position:absolute;left:14px;top:12px;width:7px;height:10px;background:#ffe08b;border:2px solid #75402e}
+.chest.open{filter:brightness(1.3);transform:translateY(-5px)}
+.chest-label{position:absolute;top:-25px;left:50%;transform:translateX(-50%);font-size:18px;color:#fff4d5;text-shadow:2px 2px #493b36;white-space:nowrap}
+.couple{position:absolute;bottom:78px;left:5%;width:62px;height:42px;display:flex;align-items:flex-start;transition:left .7s steps(6);z-index:3}
+.person{position:relative;width:25px;height:42px;flex:none}
+.person .head{position:absolute;left:5px;top:0;width:17px;height:15px;background:#f2bd8c;border:3px solid #633b32;z-index:2}
+.person .hair{position:absolute;left:4px;top:-3px;width:19px;height:8px;background:#51352f;z-index:3}
+.person .body{position:absolute;left:3px;top:14px;width:22px;height:17px;background:#5276a5;border:3px solid #263d5a}
+.person.girl .hair{background:#5b302c;height:17px;width:21px;left:2px;top:-3px}
+.person.girl .body{background:#d97891;border-color:#783f59}
+.person .arm{position:absolute;top:17px;right:-5px;width:10px;height:6px;background:#f2bd8c;border:2px solid #633b32;z-index:4}
+.person.girl .arm{right:auto;left:-5px}
+.person .legs{position:absolute;left:5px;bottom:0;width:7px;height:9px;background:#493b36;box-shadow:10px 0 #493b36}
+.hands{position:absolute;left:23px;top:17px;width:16px;height:6px;background:#f2bd8c;border-top:2px solid #633b32;border-bottom:2px solid #633b32;z-index:5}
+.controls{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.controls button{font:18px 'VT323';padding:11px 20px}
+.hint{text-align:center;color:#c4d9c6;font-size:22px;margin:8px}
+.progress{height:12px;background:#31434a;border:2px solid #e9c987;margin:14px 0 20px}
+.progress>div{height:100%;width:0;background:#f5c45e;transition:width .3s}
+.modal{position:fixed;inset:0;background:#09151bdc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.show{display:flex}
+.dialog{width:min(100%,520px);max-height:90vh;overflow:auto;background:#fff0cd;color:#3d302b;border:5px solid #a76b43;box-shadow:0 0 0 5px #f4cf83;padding:18px;text-align:center}
+.dialog h2{font:13px/1.8 'Press Start 2P';color:#75432f}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.memory-grid img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid #d5a76b;background:#e4d2ae}
+.upload{display:block;background:#e6d3ac;padding:10px;margin:8px 0;font-size:20px;border:2px dashed #a76b43}
+.note{width:100%;min-height:64px;border:2px solid #c69a62;background:#fff9e9;padding:9px;font:20px 'VT323';color:#493b36}
+.small{font-size:19px;color:#6b574b}
+footer{text-align:center;font-size:19px;color:#b8cdbb;margin-top:18px}
+@media(max-width:420px){.scene{min-height:315px}.chest{width:34px;height:32px}.chest-row{gap:4px;padding:0 6px}.chest-label{font-size:15px}.hud{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>BİZİM 2026<br>OYUNUMUZ</h1><div class="sub">♡ 12 ay · binlerce güzel anı ♡</div></header>
+<div class="hud"><span id="count">Açılan sandık: 0/12</span><button class="pixel-btn" id="musicBtn">♫ Müziği aç</button></div>
+<div class="progress"><div id="bar"></div></div>
+<section class="scene" aria-label="Piksel oyun alanı">
+ <div class="sky"><div class="sun"></div><div class="cloud"></div></div><div class="hills"></div><div class="ground"></div><div class="path"></div>
+ <div class="couple" id="hero" aria-label="El ele tutuşan iki karakter">
+   <div class="person boy"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="legs"></div></div>
+   <div class="hands"></div>
+   <div class="person girl"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="legs"></div></div>
+  </div>
+ <div class="chest-row" id="chests"></div>
+</section>
+<div class="controls"><button class="pixel-btn" id="walkBtn">▶ Yola devam et</button></div>
+<div class="hint" id="hint">İlk sandığa doğru yürümek için butona dokun ♡</div>
+<footer>Her sandık, birlikte yaşadığımız bir aya açılıyor.</footer>
+</div>
+<div class="modal" id="modal"><div class="dialog">
+ <h2 id="monthTitle">OCAK SANDIĞI</h2><p class="small">Bu ayın güzel anılarını buraya ekle ♡</p>
+ <div class="memory-grid" id="photos"></div>
+ <label class="upload">＋ Fotoğraf ekle<input id="photoInput" type="file" accept="image/*" multiple hidden></label>
+ <textarea class="note" id="note" placeholder="Bu ayı özel yapan şey..."></textarea>
+ <p class="small" id="saveStatus">Fotoğraflar ve notlar bu cihazda saklanır.</p>
+ <button class="pixel-btn" id="closeBtn">Kaydet ve kapat</button>
+</div></div>
+<script>
+const months=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+let opened=new Set(), current=0, audioCtx=null, musicOn=false, db={};
+const chests=document.getElementById('chests'), hero=document.getElementById('hero');
+months.forEach((m,i)=>{const el=document.createElement('button');el.className='chest';el.setAttribute('aria-label',m+' sandığını aç');el.innerHTML='<span class="chest-label">'+m+'</span>';el.onclick=()=>{if(i<=current)openMonth(i);else document.getElementById('hint').textContent='Önce yol üzerindeki sandıklara sırayla ulaş ♡'};chests.appendChild(el)});
+function update(){document.getElementById('count').textContent=`Açılan sandık: ${opened.size}/12`;document.getElementById('bar').style.width=(opened.size/12*100)+'%';[...chests.children].forEach((e,i)=>e.classList.toggle('open',opened.has(i)))}
+function walk(){if(current>=12){document.getElementById('hint').textContent='Bütün anılar açıldı! İyi ki bizim 2026’mız olmuş. ♡';return}current++;hero.style.left=(4+(current-1)*8)+'%';document.getElementById('hint').textContent=months[current-1]+' sandığına ulaştın! Sandığa dokun ♡';openMonth(current-1)}
+document.getElementById('walkBtn').onclick=walk;
+function openMonth(i){const m=months[i];document.getElementById('monthTitle').textContent=m.toLocaleUpperCase('tr-TR')+' SANDIĞI';document.getElementById('note').value=db[i]?.note||'';renderPhotos(i);document.getElementById('modal').classList.add('show');opened.add(i);update();current=Math.max(current,i+1)}
+function renderPhotos(i){const grid=document.getElementById('photos');grid.innerHTML='';(db[i]?.photos||[]).forEach((src,n)=>{const img=document.createElement('img');img.src=src;img.alt=months[i]+' anısı '+(n+1);grid.appendChild(img)});if(!grid.children.length)grid.innerHTML='<div class="small" style="grid-column:1/-1;padding:20px">Henüz fotoğraf eklenmedi. İlk anınızı yükleyebilirsin ✨</div>'}
+document.getElementById('photoInput').onchange=async e=>{const files=[...e.target.files];db[current-1]=db[current-1]||{photos:[],note:''};for(const f of files){if(!f.type.startsWith('image/'))continue;const data=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});db[current-1].photos.push(data)}renderPhotos(current-1);document.getElementById('saveStatus').textContent='Fotoğraflar eklendi. Kaydetmeyi unutma!';e.target.value=''};
+document.getElementById('closeBtn').onclick=()=>{db[current-1]=db[current-1]||{photos:[],note:''};db[current-1].note=document.getElementById('note').value;try{localStorage.setItem('bizim2026',JSON.stringify(db));localStorage.setItem('bizim2026opened',JSON.stringify([...opened]));document.getElementById('saveStatus').textContent='Kaydedildi ♡'}catch(err){document.getElementById('saveStatus').textContent='Depolama doldu. Daha az fotoğraf eklemeyi dene.'}document.getElementById('modal').classList.remove('show')};
+try{db=JSON.parse(localStorage.getItem('bizim2026')||'{}');opened=new Set(JSON.parse(localStorage.getItem('bizim2026opened')||'[]'));current=opened.size;update()}catch(e){}
+async function toggleMusic(){
+ try {
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass){document.getElementById('hint').textContent='Bu tarayıcı ses oynatmayı desteklemiyor.';return;}
+  if(!audioCtx) audioCtx=new AudioContextClass();
+  if(audioCtx.state==='suspended') await audioCtx.resume();
+  musicOn=!musicOn;
+  document.getElementById('musicBtn').textContent=musicOn?'♫ Müziği kapat':'♫ Müziği aç';
+  if(musicOn) playTune();
+  else { /* Yeni nota döngüsünü durdurmak için bağlamı askıya al. */ await audioCtx.suspend(); }
+ } catch(err) {
+  document.getElementById('hint').textContent='Ses başlatılamadı. Safari üzerinden açıp tekrar dene.';
+ }
+}
+function playTune(){if(!musicOn)return;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let t=audioCtx.currentTime;notes.forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.42);g.gain.exponentialRampToValueAtTime(.045,t+i*.42+.04);g.gain.exponentialRampToValueAtTime(.0001,t+i*.42+.36);o.connect(g);g.connect(audioCtx.destination);o.start(t+i*.42);o.stop(t+i*.42+.38)});setTimeout(()=>{if(musicOn)playTune()},3600)}
+document.getElementById('musicBtn').addEventListener('click',toggleMusic);
+
+</script>
+</body></html>
